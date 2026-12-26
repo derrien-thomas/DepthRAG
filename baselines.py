@@ -28,10 +28,10 @@ def one_shot_example():
             {"role": "assistant", "content": f"The answer is: {example['answer']}"}]
 
 
-def load(name, search):
+def load(name, search, backbone=BACKBONE):
     """A function from a question, and nothing else, to the prediction and what was read."""
-    tokenizer = AutoTokenizer.from_pretrained(BACKBONE)
-    lm = AutoModelForCausalLM.from_pretrained(BACKBONE, dtype=torch.bfloat16,
+    tokenizer = AutoTokenizer.from_pretrained(backbone)
+    lm = AutoModelForCausalLM.from_pretrained(backbone, dtype=torch.bfloat16,
                                               attn_implementation=attention(search.device)).to(search.device).eval()
     example = one_shot_example() if name == "naive_rag" else []
     stop = [tokenizer.eos_token_id, tokenizer.pad_token_id]

@@ -23,22 +23,25 @@ class Retriever:
         self.device = PartialState().device
         self.embedder = SentenceTransformer(self.config["model"], device=str(self.device))
         self.embedder.max_seq_length = 256   # as LatentRAG
-        corpus = hf_hub_download(REPOSITORY, "retrieval-corpus/wiki18_100w.zip", repo_type="dataset")
-        self.corpus = load_dataset("json", data_files=corpus, split="train")
+        self.corpus, shards = self.load()
 
-        # Row i of the index is passage i of the corpus. Half precision, as LatentRAG.
-        folder = Path(snapshot_download(self.config["index"], repo_type="dataset"))
-        shards = [np.load(path, mmap_mode="r") for path in sorted(folder.glob("shard_index_*.npy"))]
         size, self.dim, start = sum(map(len, shards)), shards[0].shape[1], 0
         if size != len(self.corpus):
             raise RuntimeError(f"{size} vectors for {len(self.corpus)} passages")
-        # In blocks, not as one matrix of 40 GB, to stay clear of the size limits of Apple GPUs.
+        # Half precision, as LatentRAG. In blocks, not one matrix of 40 GB: Apple GPUs limit the size of a matrix.
         self.index = [torch.empty(min(BLOCK, size - i), self.dim, dtype=torch.float16, device=self.device)
                       for i in range(0, size, BLOCK)]
         for shard in shards:
             vectors = normalize(torch.from_numpy(np.array(shard)).to(self.device).float(), dim=-1).half()
             self.index[start // BLOCK][start % BLOCK:start % BLOCK + len(shard)] = vectors
             start += len(shard)
+
+    def load(self):
+        """The passages, and their vectors in files of 100,000: row i of the index is passage i of the corpus."""
+        corpus = hf_hub_download(REPOSITORY, "retrieval-corpus/wiki18_100w.zip", repo_type="dataset")
+        folder = Path(snapshot_download(self.config["index"], repo_type="dataset"))
+        return (load_dataset("json", data_files=corpus, split="train"),
+                [np.load(path, mmap_mode="r") for path in sorted(folder.glob("shard_index_*.npy"))])
 
     def embed(self, texts, prompt="query_prompt"):
         return self.embedder.encode(texts, prompt=self.config[prompt], normalize_embeddings=True, convert_to_tensor=True,

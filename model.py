@@ -26,11 +26,11 @@ def attention(device):
 class DepthRAG(nn.Module):
     """With searches=0 it is a plain fine-tuned language model."""
 
-    def __init__(self, retriever, searches=4, passages=3, null=True):
+    def __init__(self, retriever, searches=4, passages=3, null=True, backbone=None):
         super().__init__()
         self.retriever, self.T, self.K, self.null = retriever, searches, passages, null
         self.lm = AutoModelForCausalLM.from_pretrained(
-            BACKBONE, dtype=torch.bfloat16, attn_implementation=attention(retriever.device)).to(retriever.device)
+            backbone or BACKBONE, dtype=torch.bfloat16, attn_implementation=attention(retriever.device)).to(retriever.device)
         hidden, dim, depth = self.lm.config.hidden_size, retriever.dim, self.lm.config.num_hidden_layers
         # Search layers, evenly spaced from a quarter to three quarters of the depth.
         self.layers = [round(depth / 4 + t * depth / 2 / max(1, searches - 1)) for t in range(searches)]

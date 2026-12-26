@@ -21,6 +21,26 @@ systems with three seeds and writes `runs/<retriever>/report.md`. `train.py` ref
 
 It needs [uv](https://docs.astral.sh/uv/). The index alone takes 43 GB, on disk and in GPU memory, and the 7B model 15 GB more.
 
+## Pilot, on one Mac
+
+The full experiment does not fit in a Mac of 32 GB. `pilot.py` runs the same code in small, to see whether the method learns
+to search at all:
+
+```
+uv run pilot.py                    # run it again after an interruption
+```
+
+`text_rag` runs last, because it takes longer than all the others together. The report is updated after each system.
+
+It uses Qwen2.5-0.5B, 5,000 HotpotQA questions for training, 500 others for testing, and their paragraphs as the corpus.
+Direct, Naive RAG and our five systems all run at this scale. `report.md`, in `runs/pilot/`, gives exact match, latency, and
+the share of the needed passages that each system reads.
+
+- **Good sign:** `latent` beats `closed_book`, and reads more of the needed passages than `latent_one_search`.
+- **Target:** `text_rag`, which reads the same number of passages as text.
+- These scores cannot be compared with published ones, and nothing is reproduced here. A failure may only mean that the
+  model or the training set is too small.
+
 ## Benchmark
 
 The setup is the one of [LatentRAG](https://arxiv.org/abs/2605.06285): Qwen2.5-7B, wiki-18 (21M passages), 3 passages per

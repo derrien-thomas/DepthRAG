@@ -12,7 +12,7 @@ configuration files. The 7B models, the full corpus and the full index have neve
   [LatentRAG](https://github.com/zhengyijia/LatentRAG) (`config/`, `scripts/`, `src/dataset.py`),
   [Search-R1](https://github.com/PeterGriffinJin/Search-R1) (`scripts/nq_hotpotqa/`, `search_r1/llm_agent/generation.py`).
 - Use existing libraries. Minimal, readable code: no test suite, no cryptic names, no single file that configures everything.
-- Same GPUs as LatentRAG, or a Mac if possible, at full scale: no smaller model or corpus. LoRA, not full fine-tuning.
+- Same GPUs as LatentRAG, or a Mac if possible, at full scale. The only small version is `pilot.py`. LoRA, not full fine-tuning.
 - The code must be easy to trust, and each part easy to replace.
 
 ## First
@@ -20,6 +20,11 @@ configuration files. The 7B models, the full corpus and the full index have neve
 **Do not train before `report.py --check` passes** (`train.py` refuses to), and do not loosen it: find the cause. Then compare the measured
 latencies with the published ones; if they differ much, the machine is not equivalent to theirs, and only the latencies
 measured here may be compared.
+
+## Pilot
+
+On a Mac of 32 GB, run `uv run pilot.py` and report its `report.md`. Never put its scores next to published ones. Search-R1,
+AutoRefine and LatentRAG are not in it: they have no checkpoint of this size, and LatentRAG's code needs CUDA.
 
 ## Know this when reporting
 

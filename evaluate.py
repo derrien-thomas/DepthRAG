@@ -18,16 +18,13 @@ from model import DepthRAG
 from train import SYSTEMS, Encoder, folder
 
 
-def load(name, retriever_name, seed):
+def load(name, model, checkpoint):
     """A function from a question, and nothing else, to the prediction and what was read."""
-    search = retriever.Retriever(retriever_name)
-    if name not in SYSTEMS:
-        return baselines.load(name, search)
-    model = DepthRAG(search, **SYSTEMS[name]).eval()
-    weights = load_file(folder(name, retriever_name, seed) / "model.safetensors")
+    weights = load_file(checkpoint / "model.safetensors")
     if weights.keys() != model.trained_weights().keys():
         raise RuntimeError("the checkpoint does not fit the model")
     model.load_state_dict(weights, strict=False)
+    model.eval()
     encoder = Encoder(name, model)
 
     @torch.inference_mode()
@@ -41,21 +38,28 @@ def load(name, retriever_name, seed):
     return answer
 
 
+def run(answer, rows, path):
+    """Write one line per question. An interrupted evaluation continues where it stopped."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    done = len(path.read_text().splitlines()) if path.exists() else 0
+    with open(path, "a") as file:
+        for row in tqdm(rows[done:], desc=str(path)):
+            start = time.perf_counter()
+            prediction, trace = answer(row["question"])
+            latency = 1000 * (time.perf_counter() - start)   # one question at a time, retrieval included
+            line = {"id": row["id"], "prediction": prediction, "latency_ms": latency, **trace}
+            file.write(json.dumps(line) + "\n")
+            file.flush()
+
+
 def evaluate(name, retriever_name, seed):
-    """One line per question. An interrupted evaluation continues where it stopped."""
-    output = Path("runs") / retriever_name / "results" / f"{name}-{seed}"
-    output.mkdir(parents=True, exist_ok=True)
-    answer = load(name, retriever_name, seed)
+    search = retriever.Retriever(retriever_name)
+    if name in SYSTEMS:
+        answer = load(name, DepthRAG(search, **SYSTEMS[name]), folder(name, retriever_name, seed))
+    else:
+        answer = baselines.load(name, search)
     for dataset, split in data.TEST.items():
-        path = output / f"{dataset}.jsonl"
-        done = len(path.read_text().splitlines()) if path.exists() else 0
-        with open(path, "a") as file:
-            for row in tqdm(data.load(dataset, split)[done:], desc=f"{name} {dataset}"):
-                start = time.perf_counter()
-                prediction, trace = answer(row["question"])
-                latency = 1000 * (time.perf_counter() - start)   # one question at a time, retrieval included
-                file.write(json.dumps({"id": row["id"], "prediction": prediction, "latency_ms": latency, **trace}) + "\n")
-                file.flush()
+        run(answer, data.load(dataset, split), Path("runs") / retriever_name / "results" / f"{name}-{seed}" / f"{dataset}.jsonl")
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ from transformers.trainer_utils import get_last_checkpoint
 
 import data
 import retriever
-from model import BACKBONE, DepthRAG
+from model import DepthRAG
 
 SYSTEMS = {
     "latent": {},                          # the method
@@ -34,7 +34,7 @@ class Encoder:
 
     def __init__(self, name, model):
         self.name, self.model = name, model
-        self.tokenizer = AutoTokenizer.from_pretrained(BACKBONE)
+        self.tokenizer = AutoTokenizer.from_pretrained(model.lm.config.name_or_path)
 
     def prompt(self, question):
         text = PROMPT.format(question)
@@ -80,15 +80,19 @@ def train(name, retriever_name, seed):
         raise SystemExit("First reproduce the baselines: report.py --check has not passed.")
     set_seed(seed)
     model = DepthRAG(retriever.Retriever(retriever_name), **SYSTEMS[name])
-    rows = [row for dataset, split in data.TRAIN.items() for row in data.load(dataset, split)]
-    random.Random(seed).shuffle(rows)
+    fit(name, model, [row for dataset, split in data.TRAIN.items() for row in data.load(dataset, split)], output, seed)
+
+
+def fit(name, model, rows, output, seed, parts=1):
+    """Train on `rows`, except 256 that select the checkpoint. `parts` splits each step, to use less memory."""
+    rows = random.Random(seed).sample(rows, len(rows))
     # The settings of LatentRAG (config/latentrag_qwen2.5-7b-base.yaml and scripts/training): 16 questions per step.
-    batch = 16 // PartialState().num_processes
+    batch = 16 // PartialState().num_processes // parts
     trainer = SmallCheckpoints(
         model=model, data_collator=Encoder(name, model), train_dataset=rows[:-256], eval_dataset=rows[-256:],
         args=TrainingArguments(
             output_dir=output, seed=seed, bf16=True, num_train_epochs=5, per_device_train_batch_size=batch,
-            per_device_eval_batch_size=batch, learning_rate=1e-4, warmup_steps=500, max_grad_norm=1.0, logging_steps=10,
+            per_device_eval_batch_size=batch, gradient_accumulation_steps=parts, learning_rate=1e-4, warmup_steps=500, max_grad_norm=1.0, logging_steps=10,
             eval_strategy="steps", eval_steps=200, save_strategy="best", metric_for_best_model="eval_loss",
             greater_is_better=False, load_best_model_at_end=True, save_total_limit=1, prediction_loss_only=True,
             remove_unused_columns=False, report_to="none"))
