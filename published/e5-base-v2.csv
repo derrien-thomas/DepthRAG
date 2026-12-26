@@ -1,0 +1,11 @@
+system,metric,nq,triviaqa,popqa,hotpotqa,2wikimultihopqa,musique,bamboogle
+direct,em,14.76,42.48,14.50,16.68,21.89,3.19,11.20
+direct,latency_ms,257,158,175,179,191,239,200
+search_r1,em,48.03,64.59,46.02,44.71,42.13,20.19,43.20
+search_r1,latency_ms,3301,5409,3403,6263,6662,6416,4709
+latentrag_search_r1,em,49.03,61.30,43.04,46.41,38.61,18.87,39.20
+latentrag_search_r1,latency_ms,453,410,470,588,687,656,558
+autorefine,em,48.20,65.30,47.12,45.13,41.90,21.80,48.00
+autorefine,latency_ms,4303,3853,4135,5133,4695,5583,4045
+latentrag_autorefine,em,49.86,62.32,43.88,46.27,41.98,20.94,40.80
+latentrag_autorefine,latency_ms,369,370,407,464,552,548,519

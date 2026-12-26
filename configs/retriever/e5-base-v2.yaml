@@ -1,0 +1,4 @@
+model: intfloat/e5-base-v2
+index: zhengyijia142/wiki18_100w_e5-base-v2_fp16_shard
+query_prompt: "query: "
+passage_prompt: "passage: "

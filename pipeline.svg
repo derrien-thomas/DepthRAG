@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937">
+<title>DepthRAG: four searches inside one forward pass, and the order of the experiment</title>
+<defs><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker><marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<rect width="960" height="640" fill="#ffffff"/>
+<text x="24" y="32" font-size="18" font-weight="bold">One forward pass, four searches</text>
+<text x="110" y="420" text-anchor="end" fill="#4b5563">input</text>
+<rect x="130" y="400" width="130" height="30" rx="4" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="195.0" y="420" text-anchor="middle">question</text>
+<rect x="276" y="400" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="313.0" y="420" text-anchor="middle" fill="#6b7280">slots 1</text>
+<rect x="360" y="400" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="397.0" y="420" text-anchor="middle" fill="#6b7280">slots 2</text>
+<rect x="444" y="400" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="481.0" y="420" text-anchor="middle" fill="#6b7280">slots 3</text>
+<rect x="528" y="400" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="565.0" y="420" text-anchor="middle" fill="#6b7280">slots 4</text>
+<rect x="616" y="400" width="60" height="30" rx="4" fill="#fef3c7" stroke="#b45309" />
+<text x="646" y="420" text-anchor="middle" fill="#92400e">RET</text>
+<text x="110" y="350" text-anchor="end" fill="#4b5563">layer 7</text>
+<rect x="130" y="330" width="130" height="30" rx="4" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="195.0" y="350" text-anchor="middle">question</text>
+<rect x="276" y="330" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="313.0" y="350" text-anchor="middle" fill="#1d4ed8">slots 1</text>
+<rect x="360" y="330" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="397.0" y="350" text-anchor="middle" fill="#6b7280">slots 2</text>
+<rect x="444" y="330" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="481.0" y="350" text-anchor="middle" fill="#6b7280">slots 3</text>
+<rect x="528" y="330" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="565.0" y="350" text-anchor="middle" fill="#6b7280">slots 4</text>
+<rect x="616" y="330" width="60" height="30" rx="4" fill="#fef3c7" stroke="#b45309" />
+<text x="646" y="350" text-anchor="middle" fill="#92400e">RET</text>
+<text x="110" y="280" text-anchor="end" fill="#4b5563">layer 12</text>
+<rect x="130" y="260" width="130" height="30" rx="4" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="195.0" y="280" text-anchor="middle">question</text>
+<rect x="276" y="260" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="313.0" y="280" text-anchor="middle" fill="#1d4ed8">slots 1</text>
+<rect x="360" y="260" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="397.0" y="280" text-anchor="middle" fill="#1d4ed8">slots 2</text>
+<rect x="444" y="260" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="481.0" y="280" text-anchor="middle" fill="#6b7280">slots 3</text>
+<rect x="528" y="260" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="565.0" y="280" text-anchor="middle" fill="#6b7280">slots 4</text>
+<rect x="616" y="260" width="60" height="30" rx="4" fill="#fef3c7" stroke="#b45309" />
+<text x="646" y="280" text-anchor="middle" fill="#92400e">RET</text>
+<text x="110" y="210" text-anchor="end" fill="#4b5563">layer 16</text>
+<rect x="130" y="190" width="130" height="30" rx="4" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="195.0" y="210" text-anchor="middle">question</text>
+<rect x="276" y="190" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="313.0" y="210" text-anchor="middle" fill="#1d4ed8">slots 1</text>
+<rect x="360" y="190" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="397.0" y="210" text-anchor="middle" fill="#1d4ed8">slots 2</text>
+<rect x="444" y="190" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="481.0" y="210" text-anchor="middle" fill="#1d4ed8">slots 3</text>
+<rect x="528" y="190" width="74" height="30" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+<text x="565.0" y="210" text-anchor="middle" fill="#6b7280">slots 4</text>
+<rect x="616" y="190" width="60" height="30" rx="4" fill="#fef3c7" stroke="#b45309" />
+<text x="646" y="210" text-anchor="middle" fill="#92400e">RET</text>
+<text x="110" y="140" text-anchor="end" fill="#4b5563">layer 21</text>
+<rect x="130" y="120" width="130" height="30" rx="4" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="195.0" y="140" text-anchor="middle">question</text>
+<rect x="276" y="120" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="313.0" y="140" text-anchor="middle" fill="#1d4ed8">slots 1</text>
+<rect x="360" y="120" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="397.0" y="140" text-anchor="middle" fill="#1d4ed8">slots 2</text>
+<rect x="444" y="120" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="481.0" y="140" text-anchor="middle" fill="#1d4ed8">slots 3</text>
+<rect x="528" y="120" width="74" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" />
+<text x="565.0" y="140" text-anchor="middle" fill="#1d4ed8">slots 4</text>
+<rect x="616" y="120" width="60" height="30" rx="4" fill="#fef3c7" stroke="#b45309" />
+<text x="646" y="140" text-anchor="middle" fill="#92400e">RET</text>
+<rect x="790" y="92" width="146" height="338" rx="8" fill="#f9fafb" stroke="#374151" />
+<text x="863" y="236" text-anchor="middle" font-weight="bold">Frozen index</text>
+<text x="863" y="256" text-anchor="middle">21M Wikipedia</text>
+<text x="863" y="276" text-anchor="middle">passages</text>
+<path d="M676 345H787" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#q)"/>
+<text x="733.0" y="363" text-anchor="middle" fill="#92400e" font-size="13">query 1</text>
+<path d="M790 316H313.0V328" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#v)"/>
+<text x="733.0" y="311" text-anchor="middle" fill="#1d4ed8" font-size="13">3 vectors</text>
+<path d="M676 275H787" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#q)"/>
+<text x="733.0" y="293" text-anchor="middle" fill="#92400e" font-size="13">query 2</text>
+<path d="M790 246H397.0V258" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#v)"/>
+<text x="733.0" y="241" text-anchor="middle" fill="#1d4ed8" font-size="13">3 vectors</text>
+<path d="M676 205H787" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#q)"/>
+<text x="733.0" y="223" text-anchor="middle" fill="#92400e" font-size="13">query 3</text>
+<path d="M790 176H481.0V188" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#v)"/>
+<text x="733.0" y="171" text-anchor="middle" fill="#1d4ed8" font-size="13">3 vectors</text>
+<path d="M676 135H787" stroke="#b45309" stroke-width="2" fill="none" marker-end="url(#q)"/>
+<text x="733.0" y="153" text-anchor="middle" fill="#92400e" font-size="13">query 4</text>
+<path d="M790 106H565.0V118" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#v)"/>
+<text x="733.0" y="101" text-anchor="middle" fill="#1d4ed8" font-size="13">3 vectors</text>
+<path d="M646 120V72" stroke="#6b7280" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="646" y="62" text-anchor="middle" font-weight="bold">answer</text>
+<text x="24" y="466" fill="#4b5563">Each search reads what the previous ones wrote. A learned null option can ignore a passage, or stop the search early.</text>
+<path d="M24 490H936" stroke="#d1d5db"/>
+<text x="24" y="520" font-size="18" font-weight="bold">Order of the experiment</text>
+<rect x="24" y="540" width="168" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="108" y="567" text-anchor="middle" font-weight="bold">1. Verify</text>
+<text x="108" y="588" text-anchor="middle" font-size="13" fill="#4b5563">data, index, no leak</text>
+<path d="M192 572H208" stroke="#6b7280" stroke-width="2" marker-end="url(#g)"/>
+<rect x="210" y="540" width="168" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="294" y="567" text-anchor="middle" font-weight="bold">2. Baselines</text>
+<text x="294" y="588" text-anchor="middle" font-size="13" fill="#4b5563">run them ourselves</text>
+<path d="M378 572H394" stroke="#6b7280" stroke-width="2" marker-end="url(#g)"/>
+<rect x="396" y="540" width="168" height="64" rx="8" fill="#fee2e2" stroke="#b91c1c" />
+<text x="480" y="567" text-anchor="middle" font-weight="bold">3. Reproduced?</text>
+<text x="480" y="588" text-anchor="middle" font-size="13" fill="#4b5563">if not, stop here</text>
+<path d="M564 572H580" stroke="#6b7280" stroke-width="2" marker-end="url(#g)"/>
+<rect x="582" y="540" width="168" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="666" y="567" text-anchor="middle" font-weight="bold">4. Train</text>
+<text x="666" y="588" text-anchor="middle" font-size="13" fill="#4b5563">our 5 systems, 3 seeds</text>
+<path d="M750 572H766" stroke="#6b7280" stroke-width="2" marker-end="url(#g)"/>
+<rect x="768" y="540" width="168" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af" />
+<text x="852" y="567" text-anchor="middle" font-weight="bold">5. Compare</text>
+<text x="852" y="588" text-anchor="middle" font-size="13" fill="#4b5563">exact match, latency</text>
+</svg>

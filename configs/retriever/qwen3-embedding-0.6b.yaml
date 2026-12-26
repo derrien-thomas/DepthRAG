@@ -1,0 +1,4 @@
+model: Qwen/Qwen3-Embedding-0.6B
+index: zhengyijia142/wiki18_100w_qwen3-embedding-0.6b_fp16_shard
+query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+passage_prompt: ""
